@@ -1,0 +1,232 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Inicio - Registro e Inicio de Sesión</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="{{ url_for('static', filename='index.css') }}">
+
+</head>
+<body>
+    <div class="container">
+        <div class="row justify-content-center">
+            <div class="col-lg-10">
+                <div class="text-center mb-4">
+                    <h1 class="text-white display-4 fw-bold">
+                        <i class="fas fa-user-shield me-3"></i>
+                        Sistema de Autenticación
+                    </h1>
+                    <p class="text-white-50 lead">Regístrate o inicia sesión para continuar</p>
+                </div>
+
+                <!-- Mensajes Flash -->
+                {% with messages = get_flashed_messages(with_categories=true) %}
+                    {% if messages %}
+                        {% for category, message in messages %}
+                            <div class="alert alert-{{ 'danger' if category == 'error' else 'success' }} alert-dismissible fade show" role="alert">
+                                <i class="fas fa-{{ 'exclamation-triangle' if category == 'error' else 'check-circle' }} me-2"></i>
+                                {{ message }}
+                                <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
+                            </div>
+                        {% endfor %}
+                    {% endif %}
+                {% endwith %}
+
+                <div class="row">
+                    <!-- Formulario de Registro -->
+                    <div class="col-lg-6 mb-4">
+                        <div class="card h-100">
+                            <div class="card-header">
+                                <h3 class="mb-0">
+                                    <i class="fas fa-user-plus me-2"></i>
+                                    Registro
+                                </h3>
+                            </div>
+                            <div class="card-body p-4">
+                                <form action="{{ url_for('registro') }}" method="POST" id="registroForm">
+                                    <div class="row">
+                                        <div class="col-md-6 mb-3">
+                                            <label for="nombre" class="form-label">
+                                                <i class="fas fa-user me-1"></i>Nombre
+                                            </label>
+                                            <input type="text" class="form-control" id="nombre" name="nombre" required>
+                                        </div>
+                                        <div class="col-md-6 mb-3">
+                                            <label for="apellido" class="form-label">
+                                                <i class="fas fa-user me-1"></i>Apellido
+                                            </label>
+                                            <input type="text" class="form-control" id="apellido" name="apellido" required>
+                                        </div>
+                                    </div>
+
+                                    <div class="mb-3">
+                                        <label for="email" class="form-label">
+                                            <i class="fas fa-envelope me-1"></i>E-mail
+                                        </label>
+                                        <input type="email" class="form-control" id="email" name="email" required>
+                                    </div>
+
+                                    <div class="row">
+                                        <div class="col-md-6 mb-3">
+                                            <label for="password" class="form-label">
+                                                <i class="fas fa-lock me-1"></i>Contraseña
+                                            </label>
+                                            <input type="password" class="form-control" id="password" name="password" required>
+                                            <div class="password-requirements">
+                                                <div class="requirement" id="req-length">
+                                                    <i class="fas fa-circle"></i> Mínimo 8 caracteres
+                                                </div>
+                                                <div class="requirement" id="req-number">
+                                                    <i class="fas fa-circle"></i> Al menos un número
+                                                </div>
+                                                <div class="requirement" id="req-uppercase">
+                                                    <i class="fas fa-circle"></i> Al menos una mayúscula
+                                                </div>
+                                            </div>
+                                        </div>
+                                        <div class="col-md-6 mb-3">
+                                            <label for="confirm_password" class="form-label">
+                                                <i class="fas fa-lock me-1"></i>Conf. Contraseña
+                                            </label>
+                                            <input type="password" class="form-control" id="confirm_password" name="confirm_password" required>
+                                        </div>
+                                    </div>
+
+                                    <div class="row">
+                                        <div class="col-md-6 mb-3">
+                                            <label for="fecha_nacimiento" class="form-label">
+                                                <i class="fas fa-calendar me-1"></i>Fecha de Nacimiento
+                                            </label>
+                                            <input type="date" class="form-control" id="fecha_nacimiento" name="fecha_nacimiento" required>
+                                        </div>
+                                        <div class="col-md-6 mb-3">
+                                            <label for="genero" class="form-label">
+                                                <i class="fas fa-venus-mars me-1"></i>Género
+                                            </label>
+                                            <select class="form-select" id="genero" name="genero" required>
+                                                <option value="">Seleccionar...</option>
+                                                <option value="masculino">Masculino</option>
+                                                <option value="femenino">Femenino</option>
+                                                <option value="otro">Otro</option>
+                                            </select>
+                                        </div>
+                                    </div>
+
+                                    <div class="mb-3">
+                                        <div class="form-check">
+                                            <input class="form-check-input" type="checkbox" id="acepta_terminos" name="acepta_terminos" required>
+                                            <label class="form-check-label" for="acepta_terminos">
+                                                Acepto los <a href="#" class="text-decoration-none">términos y condiciones</a>
+                                            </label>
+                                        </div>
+                                    </div>
+
+                                    <button type="submit" class="btn btn-primary w-100">
+                                        <i class="fas fa-user-plus me-2"></i>Registrar
+                                    </button>
+                                </form>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Formulario de Inicio de Sesión -->
+                    <div class="col-lg-6 mb-4">
+                        <div class="card h-100">
+                            <div class="card-header">
+                                <h3 class="mb-0">
+                                    <i class="fas fa-sign-in-alt me-2"></i>
+                                    Inicio de Sesión
+                                </h3>
+                            </div>
+                            <div class="card-body p-4">
+                                <form action="{{ url_for('login') }}" method="POST">
+                                    <div class="mb-3">
+                                        <label for="login_email" class="form-label">
+                                            <i class="fas fa-envelope me-1"></i>E-mail
+                                        </label>
+                                        <input type="email" class="form-control" id="login_email" name="login_email" required>
+                                    </div>
+
+                                    <div class="mb-3">
+                                        <label for="login_password" class="form-label">
+                                            <i class="fas fa-lock me-1"></i>Contraseña
+                                        </label>
+                                        <input type="password" class="form-control" id="login_password" name="login_password" required>
+                                    </div>
+
+                                    <button type="submit" class="btn btn-primary w-100">
+                                        <i class="fas fa-sign-in-alt me-2"></i>Iniciar Sesión
+                                    </button>
+                                </form>
+
+                                <hr class="my-4">
+                                
+                                <div class="text-center">
+                                    <h6 class="text-muted">¿Olvidaste tu contraseña?</h6>
+                                    <p class="text-muted small">Contacta al administrador del sistema</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    <script>
+        // Validación de contraseña en tiempo real
+        document.getElementById('password').addEventListener('input', function() {
+            const password = this.value;
+            const reqLength = document.getElementById('req-length');
+            const reqNumber = document.getElementById('req-number');
+            const reqUppercase = document.getElementById('req-uppercase');
+
+            // Validar longitud
+            if (password.length >= 8) {
+                reqLength.className = 'requirement met';
+                reqLength.innerHTML = '<i class="fas fa-check-circle"></i> Mínimo 8 caracteres';
+            } else {
+                reqLength.className = 'requirement unmet';
+                reqLength.innerHTML = '<i class="fas fa-circle"></i> Mínimo 8 caracteres';
+            }
+
+            // Validar número
+            if (/\d/.test(password)) {
+                reqNumber.className = 'requirement met';
+                reqNumber.innerHTML = '<i class="fas fa-check-circle"></i> Al menos un número';
+            } else {
+                reqNumber.className = 'requirement unmet';
+                reqNumber.innerHTML = '<i class="fas fa-circle"></i> Al menos un número';
+            }
+
+            // Validar mayúscula
+            if (/[A-Z]/.test(password)) {
+                reqUppercase.className = 'requirement met';
+                reqUppercase.innerHTML = '<i class="fas fa-check-circle"></i> Al menos una mayúscula';
+            } else {
+                reqUppercase.className = 'requirement unmet';
+                reqUppercase.innerHTML = '<i class="fas fa-circle"></i> Al menos una mayúscula';
+            }
+        });
+
+        // Validar confirmación de contraseña
+        document.getElementById('confirm_password').addEventListener('input', function() {
+            const password = document.getElementById('password').value;
+            const confirmPassword = this.value;
+            
+            if (password === confirmPassword && confirmPassword !== '') {
+                this.setCustomValidity('');
+                this.classList.remove('is-invalid');
+                this.classList.add('is-valid');
+            } else {
+                this.setCustomValidity('Las contraseñas no coinciden');
+                this.classList.remove('is-valid');
+                this.classList.add('is-invalid');
+            }
+        });
+    </script>
+</body>
+</html>
